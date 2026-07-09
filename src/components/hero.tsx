@@ -16,9 +16,8 @@ export function Hero() {
             <div className="absolute inset-0 bg-black/10 pointer-events-none" />
 
             {/* Light shade at the bottom for contrast */}
-            <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#F8F6F2] to-transparent pointer-events-none" />
 
-            <div className="relative z-10"></div>
             <BandHero />
         </section>
     )
