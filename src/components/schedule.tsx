@@ -79,7 +79,7 @@ const scheduleData: ScheduleItem[] = [
         isPause: false
     },
     {
-        time: '06:10',
+        time: '12:00',
         icon: <IconBattery4 className="size-[48px] text-[#8C9B8F] bg-[#8C9B8F]/16 rounded-full p-3" />,
         title: 'FINALIZAÇÃO DO EVENTO',
         duration: '1h',

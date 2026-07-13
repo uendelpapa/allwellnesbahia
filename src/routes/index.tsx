@@ -5,6 +5,10 @@ import { Pillars } from '#/components/pillars'
 import { createFileRoute } from '@tanstack/react-router'
 import EventImage from '#/assets/event-img.jpg'
 import { Schedule } from '#/components/schedule'
+import { TheLocation } from '#/components/the-location'
+import { Faq } from '#/components/faq'
+import { MapLocale } from '#/components/map-locale'
+import { Footer } from '#/components/footer'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -30,6 +34,10 @@ function Home() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] to-transparent pointer-events-none z-10" />
       </section>
       <Schedule />
+      <TheLocation />
+      <Faq />
+      <MapLocale />
+      <Footer />
     </div>
   )
 }
