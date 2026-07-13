@@ -1,4 +1,4 @@
-import { IconArrowDown, IconMessage } from "@tabler/icons-react";
+import { IconArrowDown, IconBrandLine } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import { useState, useRef, useCallback } from "react";
 
@@ -73,7 +73,7 @@ export function Faq() {
             <div className="flex flex-col justify-center items-center gap-3">
                 <div className="flex flex-col justify-center items-center gap-2">
                     <div className="size-[56px] rounded-full bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 text-[#8C9B8F] flex items-center justify-center">
-                        <IconMessage strokeWidth={2} className="size-6" />
+                        <IconBrandLine strokeWidth={2} className="size-6" />
                     </div>
                     <h1 className="text-[48px] text-secondary text-center leading-[60px] tracking-[-2.16px]">Tem perguntas?<br />
                         <span className="text-primary italic">Nós temos as respostas!</span>

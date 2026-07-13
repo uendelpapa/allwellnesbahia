@@ -110,7 +110,9 @@ function ScheduleCard({ time, icon, title, duration, status, isPause }: Schedule
 
 export function Schedule() {
     return (
-        <section className="relative flex w-full items-center justify-center bg-[#E8E1D8] py-[200px]">
+        <section className="relative flex w-full items-center justify-center bg-transparent py-[200px]">
+            <div className="absolute inset-x-0 top-0 h-50 bg-linear-to-b from-transparent to-[#E8E1D8] pointer-events-none z-10" />
+            <div className="absolute inset-x-0 bottom-0 h-50 bg-[#E8E1D8] pointer-events-none z-10" />
             {/* Decorative background vectors on both sides */}
             <img
                 src={vectorSymbols}
@@ -123,7 +125,7 @@ export function Schedule() {
                 className="absolute right-0 top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain  pointer-events-none select-none scale-x-[-1]"
             />
 
-            <div className="flex flex-col w-full items-center justify-center gap-[56px]">
+            <div className="flex flex-col w-full items-center justify-center gap-[56px] bg-[#E8E1D8]">
                 <div className="flex flex-col max-w-[583px] w-full justify-center items-center text-center gap-3">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <IconPlant2 strokeWidth={1.5} className="size-[56px] p-4 text-[#8C9B8F] bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 rounded-full" />

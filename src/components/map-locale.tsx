@@ -6,7 +6,7 @@ const MAP_EMBED_URL =
 
 export function MapLocale() {
     return (
-        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[190px] overflow-hidden gap-[48px]">
+        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[300px] overflow-hidden gap-[48px]">
             {/* Map background */}
             <div className="absolute inset-0 z-0">
                 <iframe

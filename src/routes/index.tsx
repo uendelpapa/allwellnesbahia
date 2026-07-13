@@ -19,25 +19,42 @@ function Home() {
       <Hero />
       <Pillars />
       <Experience />
-      <section className='relative w-screen h-screen bg-[#F8F6F2] overflow-hidden'>
-        <img
-          src={EventImage}
-          alt=""
-          className='absolute inset-0 w-screen h-screen object-cover z-0 pointer-events-none select-none'
-          draggable="false"
-        />
+      {/* Paralax EventImage + Schedule Group */}
+      <div className="relative w-full">
+        <div className="sticky top-0 z-0 w-full h-screen overflow-hidden">
+          <img
+            src={EventImage}
+            alt=""
+            className='absolute inset-0 w-full h-full object-cover pointer-events-none select-none'
+            draggable="false"
+          />
+          <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#E8E1D8] to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] to-transparent pointer-events-none z-10" />
+        </div>
 
-        {/* Light shade at the top for contrast */}
-        <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#E8E1D8] to-transparent pointer-events-none z-10" />
+        <div className="relative z-10">
+          <Schedule />
+        </div>
+      </div>
 
-        {/* Light shade at the bottom for contrast */}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] to-transparent pointer-events-none z-10" />
-      </section>
-      <Schedule />
-      <TheLocation />
-      <Faq />
-      <MapLocale />
-      <Footer />
+      <div className="relative z-20">
+        <TheLocation />
+      </div>
+
+      {/* Paralax FAQ + MapLocale Group */}
+      <div className="relative w-full">
+        <div className="sticky top-[calc(100vh-100%)] z-0">
+          <Faq />
+        </div>
+
+        <div className="relative z-10">
+          <MapLocale />
+        </div>
+      </div>
+
+      <div className="relative w-full z-20">
+        <Footer />
+      </div>
     </div>
   )
 }
