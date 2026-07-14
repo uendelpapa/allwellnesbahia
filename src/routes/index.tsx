@@ -9,6 +9,7 @@ import { TheLocation } from '#/components/the-location'
 import { Faq } from '#/components/faq'
 import { MapLocale } from '#/components/map-locale'
 import { Footer } from '#/components/footer'
+import { AudioPlayer } from '#/components/audio-player'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -56,6 +57,8 @@ function Home() {
       <div className="relative w-full z-20">
         <Footer />
       </div>
+
+      <AudioPlayer />
     </div>
   )
 }
