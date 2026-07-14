@@ -61,32 +61,32 @@ export function Experience() {
                 <img
                     src={vectorSymbols}
                     alt=""
-                    className="absolute left-0 top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain pointer-events-none select-none"
+                    className="absolute md:left-0 left-[-25%] top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain pointer-events-none select-none"
                 />
                 <img
                     src={vectorSymbols}
                     alt=""
-                    className="absolute right-0 top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain  pointer-events-none select-none scale-x-[-1]"
+                    className="absolute md:right-0 right-[-25%] top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain  pointer-events-none select-none scale-x-[-1]"
                 />
 
-                <div className="flex items-center justify-center gap-[88px] z-10">
+                <div className="flex items-center justify-center px-6 md:px-0 gap-[88px] z-10">
                     <div className="flex flex-col justify-center items-center text-center gap-6">
                         <span className="text-[12px] text-secondary font-medium tracking-[1.8px] leading-[16px]">
                             A SUA EXPERIÊNCIA
                         </span>
-                        <h1 className="text-[64px] text-secondary tracking-[-2.16px] leading-[70px]">
+                        <h1 className="text-[48px] md:text-[64px] text-secondary tracking-[-2.16px] leading-[56px] md:leading-[70px]">
                             O que você leva <br />
                             <span className="italic text-primary">
                                 desta jornada
                             </span>
                         </h1>
-                        <p className="text-tertiary">
+                        <p className="text-tertiary leading-[24px]">
                             A estrutura certa para tirar você do piloto automático e restaurar seu corpo e mente.
                         </p>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-6 z-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 px-6 md:px-0 gap-6 z-10">
                     {cardExperienceData.map((item, index) => (
                         <CardExperience key={index} {...item} />
                     ))}

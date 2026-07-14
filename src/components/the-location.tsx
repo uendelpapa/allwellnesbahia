@@ -1,6 +1,6 @@
 import { IconBeach } from "@tabler/icons-react"
 import { ButtonPrimary } from "./ui/button-primary"
-import { useRef, useEffect, useCallback } from "react"
+import { useRef, useEffect, useCallback, useState } from "react"
 import vectorSymbols from "#/assets/vector-symbols-b.png"
 
 import slider01 from "#/assets/slider-01.jpeg"
@@ -39,20 +39,18 @@ const itemCarroselLocationData: CardCarroselLocationProps[] = [
 
 function CardCarroselLocation({ title, image }: CardCarroselLocationProps) {
     return (
-        <div className="relative flex w-full max-w-[360px] h-[540px] bg-white rounded-[32px] overflow-clip">
+        <div className="relative flex w-full h-full bg-white rounded-[24px] md:rounded-[32px] overflow-clip">
             <img
-                className="max-w-[360px] w-full h-full object-cover pointer-events-none"
+                className="w-full h-full object-cover pointer-events-none"
                 src={image}
                 alt={title}
                 draggable={false}
-                width={360}
-                height={540}
+                loading="lazy"
             />
         </div>
     )
 }
 
-const ITEM_WIDTH = 360
 const GAP = 24
 const AUTO_SPEED = 0.8 // pixels per frame
 const DRAG_MULTIPLIER = 1.5
@@ -70,8 +68,28 @@ export function TheLocation() {
     const animFrameRef = useRef<number>(0)
 
     const itemCount = itemCarroselLocationData.length
-    const itemStep = ITEM_WIDTH + GAP
-    const oneCycle = itemStep * itemCount
+    const [clientItemWidth, setClientItemWidth] = useState(360)
+
+    useEffect(() => {
+        const updateWidth = () => {
+            if (trackRef.current?.firstElementChild) {
+                setClientItemWidth(trackRef.current.firstElementChild.getBoundingClientRect().width)
+            }
+        }
+        // Wait one frame to let DOM styles settle
+        const frame = requestAnimationFrame(updateWidth)
+        window.addEventListener('resize', updateWidth)
+        return () => {
+            cancelAnimationFrame(frame)
+            window.removeEventListener('resize', updateWidth)
+        }
+    }, [])
+
+    const getItemWidth = useCallback(() => clientItemWidth, [clientItemWidth])
+
+    const getItemStep = useCallback(() => clientItemWidth + GAP, [clientItemWidth])
+
+    const getCycle = useCallback(() => (clientItemWidth + GAP) * itemCount, [clientItemWidth, itemCount])
 
     // We render 5 copies for seamless wrapping in both directions
     const repeatedItems = [
@@ -82,19 +100,21 @@ export function TheLocation() {
         ...itemCarroselLocationData,
     ]
 
-    // Normalize offset to stay within [0, oneCycle)
+    // Normalize offset to stay within [0, cycle)
     const normalizeOffset = useCallback((val: number) => {
-        const mod = val % oneCycle
-        return mod < 0 ? mod + oneCycle : mod
-    }, [oneCycle])
+        const cycle = getCycle()
+        const mod = val % cycle
+        return mod < 0 ? mod + cycle : mod
+    }, [getCycle])
 
     const applyTransform = useCallback(() => {
         if (trackRef.current) {
+            const cycle = getCycle()
             // We offset by -2 cycles so that the "center" set is visible
-            const translate = -(offsetRef.current + oneCycle * 2)
+            const translate = -(offsetRef.current + cycle * 2)
             trackRef.current.style.transform = `translate3d(${translate}px, 0, 0)`
         }
-    }, [oneCycle])
+    }, [getCycle])
 
     // Animation loop: auto-scroll + momentum
     useEffect(() => {
@@ -209,30 +229,30 @@ export function TheLocation() {
     }
 
     return (
-        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[200px] overflow-hidden">
+        <section className="relative flex w-screen flex-col items-center justify-center bg-[#F8F6F2] py-[96px] md:py-[200px] overflow-hidden px-6">
             {/* Light shade at the top for contrast */}
             <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-t from-[#F8F6F2] to-[#E8E1D8] pointer-events-none z-10" />
 
             <div className="flex flex-col w-full justify-center items-center gap-[96px]">
-                <div className="flex justify-between items-end w-full max-w-[1088px] px-6 md:px-0 z-10">
-                    <div className="flex flex-col gap-4">
-                        <div className="flex items-center gap-2">
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end w-full max-w-[384px] md:max-w-[1088px] px-6 md:px-0 gap-4 md:gap-0 z-10">
+                    <div className="flex flex-col gap-4 text-center md:text-left">
+                        <div className="flex items-center gap-2 justify-center md:justify-start">
                             <IconBeach className="size-5 text-secondary" />
                             <span className="text-xs text-secondary font-medium uppercase tracking-[1.8px] leading-4">Conheça o local</span>
                         </div>
-                        <h1 className="text-secondary text-[64px] leading-[70px] tracking-[-2.16px]">
+                        <h1 className="text-secondary text-[48px] md:text-[64px] leading-[56px] md:leading-[70px] tracking-[-2.16px]">
                             Onde bem-estar <br />
                             <span className="italic text-primary">encontra o mar.</span>
                         </h1>
                     </div>
 
-                    <p className="w-full max-w-[483px] text-tertiary leading-[28px] tracking-normal">
+                    <p className="w-full text-center md:text-left max-w-[483px] text-tertiary leading-[28px] tracking-normal">
                         Localizado à beira-mar na Praia de Buraquinho, o Brizza Beach Club reúne natureza, conforto e exclusividade em um ambiente que inspira presença e renovação. O lugar perfeito para viver um dia dedicado ao seu corpo, mente e energia.
                     </p>
                 </div>
 
                 {/* Infinite Carousel — CSS translate based */}
-                <div className="w-full relative select-none overflow-hidden z-10">
+                <div className="w-screen relative select-none overflow-hidden z-10">
                     <div className="absolute top-0 left-0 w-48 h-full bg-linear-to-r from-[#F8F6F2] to-transparent pointer-events-none z-20" />
                     <div className="absolute top-0 right-0 w-48 h-full bg-linear-to-l from-[#F8F6F2] to-transparent pointer-events-none z-20" />
 
@@ -256,10 +276,10 @@ export function TheLocation() {
                         <div
                             ref={trackRef}
                             className="flex will-change-transform py-2"
-                            style={{ gap: `${GAP}px`, paddingLeft: `calc((100vw - ${ITEM_WIDTH}px) / 2)` }}
+                            style={{ gap: `${GAP}px`, paddingLeft: `calc((100% - ${clientItemWidth}px) / 2)` }}
                         >
                             {repeatedItems.map((item, index) => (
-                                <div key={index} className="flex-shrink-0 w-full max-w-[360px] h-[540px] transition-transform duration-300 hover:scale-[1.02]">
+                                <div key={index} className="flex-shrink-0 w-[280px] md:w-[360px] h-[420px] md:h-[540px] transition-transform duration-300 hover:scale-[1.02]">
                                     <CardCarroselLocation {...item} />
                                 </div>
                             ))}

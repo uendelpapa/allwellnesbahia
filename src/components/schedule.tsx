@@ -91,11 +91,11 @@ const scheduleData: ScheduleItem[] = [
 function ScheduleCard({ time, icon, title, duration, status, isPause }: ScheduleItem) {
     return (
         <div className="flex w-full justify-center items-center">
-            <span className="text-sm text-tertiary mr-4 w-full max-w-[35px]">{time}</span>
-            <div className={`size-2.5 p-1 rounded-full  ${isPause ? 'bg-[#6A6A6A]' : 'bg-[#8C9B8F]'} z-11`} />
-            <div className={`w-0.5 h-[108px] -ml-1.5 bg-[#2C1F14]/12 z-10`} />
-            <div className={`flex w-full max-w-[1039px] items-center justify-between ${isPause ? 'opacity-60' : 'opacity-100'} bg-white border border-black/12 ml-8 px-6 py-5 rounded-[12px]`}>
-                <div className="flex items-center gap-4">
+            <span className="hidden md:block text-sm text-tertiary mr-4 w-full max-w-[35px]">{time}</span>
+            <div className={`hidden md:block size-2.5 p-1 rounded-full  ${isPause ? 'bg-[#6A6A6A]' : 'bg-[#8C9B8F]'} z-11`} />
+            <div className={`hidden md:block w-0.5 h-[108px] -ml-1.5 bg-[#2C1F14]/12 z-10`} />
+            <div className={`flex flex-col md:flex-row w-full max-w-[1039px] md:items-center items-start md:justify-between ${isPause ? 'opacity-60' : 'opacity-100'} bg-white border border-black/12 ml-0 md:ml-8 px-6 py-5 gap-4 md:gap-0 rounded-[12px]`}>
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
                     {icon}
                     <div className="flex flex-col">
                         <span className="text-secondary font-medium uppercase">{title}</span>
@@ -125,11 +125,11 @@ export function Schedule() {
                 className="absolute right-0 top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain  pointer-events-none select-none scale-x-[-1]"
             />
 
-            <div className="flex flex-col w-full items-center justify-center gap-[56px] bg-[#E8E1D8]">
+            <div className="flex flex-col w-full items-center justify-center px-6 md:px-0 gap-[56px] bg-[#E8E1D8]">
                 <div className="flex flex-col max-w-[583px] w-full justify-center items-center text-center gap-3">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <IconPlant2 strokeWidth={1.5} className="size-[56px] p-4 text-[#8C9B8F] bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 rounded-full" />
-                        <h1 className="w-full text-secondary text-[64px] leading-[70px] tracking-[-2.16px]">
+                        <h1 className="w-full text-secondary text-[48px] md:text-[64px] leading-[56px] md:leading-[70px] tracking-[-2.16px]">
                             Uma jornada pensada <br />
                             para <span className="italic text-primary">transformar seu dia</span>
                         </h1>
@@ -139,7 +139,7 @@ export function Schedule() {
                     </p>
                 </div>
 
-                <div className="flex flex-col w-full items-center justify-center">
+                <div className="flex flex-col w-full items-center justify-center gap-4 md:gap-0">
                     {scheduleData.map((item, index) => (
                         <ScheduleCard key={index} {...item} />
                     ))}

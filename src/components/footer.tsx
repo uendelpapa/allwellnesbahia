@@ -27,9 +27,9 @@ const SocialMedias: SocialMedias[] = [
 
 export function Footer() {
     return (
-        <section className="relative flex w-full h-[667px] flex-col items-center bg-[#8C9B8F] py-[40px] overflow-hidden">
+        <section className="relative flex w-full h-[667px] flex-col items-center bg-[#8C9B8F] py-[40px] overflow-hidden px-6 md:px-0">
             <div className="flex flex-col w-full max-w-[1088px] gap-14">
-                <div className="flex w-full justify-between">
+                <div className="flex flex-col md:flex-row w-full justify-between gap-6">
                     <div className="flex flex-col w-full max-w-[418px] gap-4">
                         <img
                             className="w-[114px] h-[80px]"
@@ -58,9 +58,10 @@ export function Footer() {
 
                 <hr className="flex border-secondary/5" />
 
-                <div className="flex justify-between items-center text-white">
+                <div className="flex flex-col md:flex-row justify-between md:items-center text-white gap-4 md:gap-0">
+                    <span className="md:hidden flex leading-[24px] tracking-normal">contato@allwellnes.com.br</span>
                     <span className="leading-[24px] tracking-normal"><strong className="font-medium">© 2026 All Wellnes Bahia</strong> · Todos os direitos reservados</span>
-                    <span className="leading-[24px] tracking-normal">contato@allwellnes.com.br</span>
+                    <span className="md:flex hidden leading-[24px] tracking-normal">contato@allwellnes.com.br</span>
                 </div>
 
             </div>
@@ -68,7 +69,7 @@ export function Footer() {
             <img
                 src={vectorSymbols}
                 alt=""
-                className="absolute -bottom-24 w-full h-full max-h-[390px] object-contain pointer-events-none select-none z-0 scale-x-[-1]"
+                className="absolute -bottom-40 md:-bottom-24 w-full h-full max-h-[390px] object-contain pointer-events-none select-none z-0 scale-x-[-1]"
             />
         </section>
     )

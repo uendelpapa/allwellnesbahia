@@ -69,7 +69,7 @@ function DropCardFaq({ question, answer }: DropCardFaqProps) {
 
 export function Faq() {
     return (
-        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden gap-[48px]">
+        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden px-6 md:px-0 gap-[48px]">
             <div className="flex flex-col justify-center items-center gap-3">
                 <div className="flex flex-col justify-center items-center gap-2">
                     <div className="size-[56px] rounded-full bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 text-[#8C9B8F] flex items-center justify-center">
@@ -88,13 +88,13 @@ export function Faq() {
                 ))}
             </div>
 
-            <div className="relative flex w-full max-w-[1088px] items-center justify-between px-8 py-6 bg-white rounded-[32px] overflow-hidden">
-                <h4 className="font-sans text-secondary font-medium leading-[28px] tracking-[-0.5px]">
+            <div className="relative flex flex-col md:flex-row w-full max-w-[1088px] items-center justify-between px-8 py-6 gap-2 md:gap-0 bg-white rounded-[32px] overflow-hidden">
+                <h4 className="font-sans text-center md:text-left text-secondary font-medium leading-[28px] tracking-[-0.5px]">
                     Pronto para iniciar sua jornada de transformação ?
                 </h4>
 
                 <Button
-                    className="bg-primary text-white justify-center items-center h-[56px] px-[112px] py-4 rounded-full"
+                    className="bg-primary text-white justify-center items-center h-[56px] px-17 md:px-[112px] py-4 rounded-full"
                 >
                     <span className="font-medium leading-[24px] tracking-[-0.5px]">Garanta sua vaga</span>
                 </Button>

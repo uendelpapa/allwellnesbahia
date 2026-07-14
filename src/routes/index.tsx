@@ -17,11 +17,12 @@ function Home() {
     <div className="flex flex-col w-screen justify-center items-center p-0 m-0">
       <Header />
       <Hero />
+
+
       <Pillars />
       <Experience />
-      {/* Paralax EventImage + Schedule Group */}
       <div className="relative w-full">
-        <div className="sticky top-0 z-0 w-full h-screen overflow-hidden">
+        <div className="sticky top-0 z-0 w-full h-[540px] md:h-screen overflow-hidden">
           <img
             src={EventImage}
             alt=""
@@ -29,7 +30,7 @@ function Home() {
             draggable="false"
           />
           <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#E8E1D8] to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] via-[#E8E1D8] to-transparent pointer-events-none z-10" />
         </div>
 
         <div className="relative z-10">
@@ -41,9 +42,8 @@ function Home() {
         <TheLocation />
       </div>
 
-      {/* Paralax FAQ + MapLocale Group */}
       <div className="relative w-full">
-        <div className="sticky top-[calc(100vh-100%)] z-0">
+        <div className="sticky md:top-[calc(100vh-100%)] z-0">
           <Faq />
         </div>
 
