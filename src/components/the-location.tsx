@@ -253,8 +253,8 @@ export function TheLocation() {
 
                 {/* Infinite Carousel — CSS translate based */}
                 <div className="w-screen relative select-none overflow-hidden z-10">
-                    <div className="absolute top-0 left-0 w-48 h-full bg-linear-to-r from-[#F8F6F2] to-transparent pointer-events-none z-20" />
-                    <div className="absolute top-0 right-0 w-48 h-full bg-linear-to-l from-[#F8F6F2] to-transparent pointer-events-none z-20" />
+                    <div className="absolute top-0 -left-16 md:left-0 w-48 h-full bg-linear-to-r from-[#F8F6F2] to-transparent pointer-events-none z-20" />
+                    <div className="absolute top-0 -right-16 md:right-0 w-48 h-full bg-linear-to-l from-[#F8F6F2] to-transparent pointer-events-none z-20" />
 
                     <div
                         className="cursor-grab active:cursor-grabbing"

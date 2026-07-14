@@ -3,7 +3,7 @@ import videoHero from "#/assets/video-hero.webm";
 
 export function Hero() {
     return (
-        <section id="inicio" className="relative flex flex-col justify-center items-center w-[calc(100vw-1.5rem)] h-[calc(100vh-100px)] bg-zinc-200 rounded-t-2xl p-10 overflow-hidden">
+        <section id="inicio" className="relative flex flex-col justify-center items-center w-[calc(100vw-1.5rem)] h-[calc(80vh-100px)] md:h-[calc(100vh-100px)] bg-zinc-200 rounded-t-2xl p-10 overflow-hidden">
             <video
                 src={videoHero}
                 autoPlay

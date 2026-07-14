@@ -51,7 +51,7 @@ export function CardExperience({ icon, title, description }: CardExperienceProps
 export function Experience() {
     return (
         <section id="pilares">
-            <div className="relative overflow-hidden flex flex-col w-screen items-center justify-center bg-[#E8E1D8] py-[200px] gap-[72px]">
+            <div className="relative overflow-hidden flex flex-col w-screen items-center justify-center bg-[#E8E1D8] py-[100px] md:py-[200px] gap-[72px]">
                 {/* Light shade at the bottom for contrast */}
                 <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#F8F6F2] to-[#E8E1D8] pointer-events-none" />
 

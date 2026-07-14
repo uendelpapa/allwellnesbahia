@@ -21,7 +21,7 @@ function Home() {
 
       <Pillars />
       <Experience />
-      <div className="relative w-full">
+      <div className="relative w-full bg-[#E8E1D8]">
         <div className="sticky top-0 z-0 w-full h-[540px] md:h-screen overflow-hidden">
           <img
             src={EventImage}
@@ -29,8 +29,9 @@ function Home() {
             className='absolute inset-0 w-full h-full object-cover pointer-events-none select-none'
             draggable="false"
           />
+
           <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#E8E1D8] to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] via-[#E8E1D8] to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[#E8E1D8] to-transparent pointer-events-none z-10" />
         </div>
 
         <div className="relative z-10">
