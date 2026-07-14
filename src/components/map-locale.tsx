@@ -1,5 +1,5 @@
-import { Icon123 } from "@tabler/icons-react";
 import { ButtonPrimary } from "./ui/button-primary";
+import { Suggestion } from "iconoir-react";
 
 const MAP_EMBED_URL =
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5191.540295228931!2d-38.29180006746814!3d-12.890949093254067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7163dd94789e6d1%3A0x8834db4961f8a3ee!2sPraia%20de%20Villas%20do%20Atl%C3%A2ntico!5e0!3m2!1spt-BR!2sbr!4v1783962335956!5m2!1spt-BR!2sbr"
@@ -34,7 +34,7 @@ export function MapLocale() {
                 <div className="flex flex-col w-full max-w-[352px] p-8 bg-white rounded-[20px] gap-6 shadow-lg shadow-black/5">
                     <div className="flex flex-col gap-4">
                         <div className="size-[48px] flex justify-center items-center bg-[#F1ECE6] rounded-full">
-                            <Icon123 strokeWidth={1.5} className="size-6 text-primary" />
+                            <Suggestion strokeWidth={1.5} className="size-6 text-primary" />
                         </div>
                         <h1 className="text-[29.5px] text-secondary leading-[32.8px] tracking-[-0.89px]">
                             Local do evento

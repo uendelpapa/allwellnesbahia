@@ -31,22 +31,22 @@ export function Header() {
             </a>
           </li>
           <li>
-            <a className="text-foreground" href="#sobre">
+            <a className="text-foreground" href="#pilares">
               Pilares
             </a>
           </li>
           <li>
-            <a className="text-foreground" href="#sobre">
+            <a className="text-foreground" href="#programacao">
               Programação
             </a>
           </li>
           <li>
-            <a className="text-foreground" href="#sobre">
+            <a className="text-foreground" href="#local">
               O local
             </a>
           </li>
           <li>
-            <a className="text-foreground" href="#sobre">
+            <a className="text-foreground" href="#faq">
               Faq
             </a>
           </li>

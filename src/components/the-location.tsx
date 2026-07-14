@@ -229,7 +229,7 @@ export function TheLocation() {
     }
 
     return (
-        <section className="relative flex w-screen flex-col items-center justify-center bg-[#F8F6F2] py-[96px] md:py-[200px] overflow-hidden px-6">
+        <section id="local" className="relative flex w-screen flex-col items-center justify-center bg-[#F8F6F2] py-[96px] md:py-[200px] overflow-hidden px-6">
             {/* Light shade at the top for contrast */}
             <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-t from-[#F8F6F2] to-[#E8E1D8] pointer-events-none z-10" />
 

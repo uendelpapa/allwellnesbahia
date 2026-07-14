@@ -110,7 +110,7 @@ function ScheduleCard({ time, icon, title, duration, status, isPause }: Schedule
 
 export function Schedule() {
     return (
-        <section className="relative flex w-full items-center justify-center bg-transparent py-[200px]">
+        <section id="programacao" className="relative flex w-full items-center justify-center bg-transparent py-[200px]">
             <div className="absolute inset-x-0 top-0 h-50 bg-linear-to-b from-transparent to-[#E8E1D8] pointer-events-none z-10" />
             <div className="absolute inset-x-0 bottom-0 h-50 bg-[#E8E1D8] pointer-events-none z-10" />
             {/* Decorative background vectors on both sides */}

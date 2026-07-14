@@ -69,7 +69,7 @@ function DropCardFaq({ question, answer }: DropCardFaqProps) {
 
 export function Faq() {
     return (
-        <section className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden px-6 md:px-0 gap-[48px]">
+        <section id="faq" className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden px-6 md:px-0 gap-[48px]">
             <div className="flex flex-col justify-center items-center gap-3">
                 <div className="flex flex-col justify-center items-center gap-2">
                     <div className="size-[56px] rounded-full bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 text-[#8C9B8F] flex items-center justify-center">

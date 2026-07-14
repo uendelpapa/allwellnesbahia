@@ -1,6 +1,7 @@
-import { IconHeartHandshake, IconLeaf, IconSunset2, IconUserHeart } from "@tabler/icons-react"
+import { IconLeaf, IconSunset2, IconUserHeart } from "@tabler/icons-react"
 import { ButtonPrimary } from "./ui/button-primary"
 import vectorSymbols from "#/assets/vector-symbols.png"
+import { Donate, SeaAndSun } from 'iconoir-react';
 
 interface CardExperienceProps {
     icon: React.ReactNode
@@ -15,7 +16,7 @@ const cardExperienceData: CardExperienceProps[] = [
         description: "Um convite para desacelerar, silenciar os excessos e redescobrir o valor de estar verdadeiramente presente."
     },
     {
-        icon: <IconHeartHandshake strokeWidth={1.5} className="size-[48px] bg-[#F1ECE6] text-primary rounded-full p-3" />,
+        icon: <Donate strokeWidth={1.5} className="size-[48px] bg-[#F1ECE6] text-primary rounded-full p-3" />,
         title: "Equilíbrio",
         description: "Experiências que integram movimento, autocuidado e bem-estar para uma vida mais leve e consciente."
     },
@@ -25,7 +26,7 @@ const cardExperienceData: CardExperienceProps[] = [
         description: "Encontros, conversas e experiências que aproximam pessoas e criam conexões autênticas."
     },
     {
-        icon: <IconSunset2 strokeWidth={1.5} className="size-[48px] bg-[#F1ECE6] text-primary rounded-full p-3" />,
+        icon: <SeaAndSun strokeWidth={1.5} className="size-[48px] bg-[#F1ECE6] text-primary rounded-full p-3" />,
         title: "Renovação",
         description: "Um ambiente inspirador para respirar fundo, restaurar as energias e voltar para a rotina com uma nova perspectiva."
     }
@@ -49,7 +50,7 @@ export function CardExperience({ icon, title, description }: CardExperienceProps
 
 export function Experience() {
     return (
-        <section>
+        <section id="pilares">
             <div className="relative overflow-hidden flex flex-col w-screen items-center justify-center bg-[#E8E1D8] py-[200px] gap-[72px]">
                 {/* Light shade at the bottom for contrast */}
                 <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#F8F6F2] to-[#E8E1D8] pointer-events-none" />

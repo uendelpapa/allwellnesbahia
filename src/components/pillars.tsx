@@ -33,7 +33,7 @@ function PillarsIcon({ icon }: PillarsItem) {
 
 export function Pillars() {
     return (
-        <section className="flex w-full items-center justify-center bg-[#F8F6F2] py-16 md:py-[200px]">
+        <section id="sobre" className="flex w-full items-center justify-center bg-[#F8F6F2] py-16 md:py-[200px]">
             <div className="flex flex-col md:flex-row items-center justify-center gap-[64px] md:gap-[88px]">
                 <div className="flex flex-col max-w-[500px] w-full px-6 gap-[48px] md:gap-[80px]">
                     <div>
