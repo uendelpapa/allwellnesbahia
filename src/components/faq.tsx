@@ -1,6 +1,10 @@
 import { IconArrowDown, IconBrandLine } from "@tabler/icons-react";
 import { Button } from "./ui/button";
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface DropCardFaqProps {
     question: string;
@@ -27,8 +31,6 @@ function DropCardFaq({ question, answer }: DropCardFaqProps) {
     const contentRef = useRef<HTMLDivElement>(null);
 
     const toggle = useCallback(() => setIsOpen(prev => !prev), []);
-
-    const contentHeight = isOpen ? (contentRef.current?.scrollHeight ?? 0) : 0;
 
     return (
         <div className="relative flex w-full max-w-[1088px] flex-col px-8 py-6 bg-white rounded-[32px] overflow-hidden">
@@ -68,9 +70,62 @@ function DropCardFaq({ question, answer }: DropCardFaqProps) {
 
 
 export function Faq() {
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const headerRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
+    const ctaRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Animação do cabeçalho do FAQ
+            gsap.from(headerRef.current, {
+                y: 40,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 60%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+
+            // Animação dos cards de pergunta em cascata (stagger)
+            if (listRef.current) {
+                gsap.from(listRef.current.children, {
+                    y: 40,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.15,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: listRef.current,
+                        start: "top 75%",
+                        toggleActions: "play none none reverse"
+                    }
+                })
+            }
+
+            // Animação do banner CTA final
+            gsap.from(ctaRef.current, {
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: ctaRef.current,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+        }, sectionRef)
+
+        return () => ctx.revert()
+    }, [])
+
     return (
-        <section id="faq" className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden px-6 md:px-0 gap-[48px]">
-            <div className="flex flex-col justify-center items-center gap-3">
+        <section id="faq" ref={sectionRef} className="relative flex w-full flex-col items-center justify-center bg-[#F8F6F2] py-[112px] overflow-hidden px-6 md:px-0 gap-[48px]">
+            <div ref={headerRef} className="flex flex-col justify-center items-center gap-3">
                 <div className="flex flex-col justify-center items-center gap-2">
                     <div className="size-[56px] rounded-full bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 text-[#8C9B8F] flex items-center justify-center">
                         <IconBrandLine strokeWidth={2} className="size-6" />
@@ -82,13 +137,13 @@ export function Faq() {
                 <p className="text-tertiary leading-[24px] text-center">Tudo o que você precisa saber antes de confirmar sua presença no All Wellness Bahia.</p>
             </div>
 
-            <div className="flex flex-col w-full justify-center items-center gap-6">
+            <div ref={listRef} className="flex flex-col w-full justify-center items-center gap-6">
                 {faqData.map((faq, index) => (
                     <DropCardFaq key={index} question={faq.question} answer={faq.answer} />
                 ))}
             </div>
 
-            <div className="relative flex flex-col md:flex-row w-full max-w-[1088px] items-center justify-between px-8 py-6 gap-2 md:gap-0 bg-white rounded-[32px] overflow-hidden">
+            <div ref={ctaRef} className="relative flex flex-col md:flex-row w-full max-w-[1088px] items-center justify-between px-8 py-6 gap-2 md:gap-0 bg-white rounded-[32px] overflow-hidden">
                 <h4 className="font-sans text-center md:text-left text-secondary font-medium leading-[28px] tracking-[-0.5px]">
                     Pronto para iniciar sua jornada de transformação ?
                 </h4>

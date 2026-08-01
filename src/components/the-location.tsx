@@ -1,6 +1,8 @@
 import { IconBeach } from "@tabler/icons-react"
 import { ButtonPrimary } from "./ui/button-primary"
 import { useRef, useEffect, useCallback, useState } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import vectorSymbols from "#/assets/vector-symbols-b.png"
 
 import slider01 from "#/assets/slider-01.jpeg"
@@ -8,6 +10,8 @@ import slider02 from "#/assets/slider-02.jpeg"
 import slider03 from "#/assets/slider-03.jpeg"
 import slider04 from "#/assets/slider-04.jpeg"
 import slider05 from "#/assets/slider-05.jpeg"
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface CardCarroselLocationProps {
     title: string
@@ -56,6 +60,11 @@ const AUTO_SPEED = 0.8 // pixels per frame
 const DRAG_MULTIPLIER = 1.5
 
 export function TheLocation() {
+    const sectionRef = useRef<HTMLDivElement>(null)
+    const headerRef = useRef<HTMLDivElement>(null)
+    const carouselWrapperRef = useRef<HTMLDivElement>(null)
+    const buttonRef = useRef<HTMLDivElement>(null)
+
     const trackRef = useRef<HTMLDivElement>(null)
     const offsetRef = useRef(0)
     const isDraggingRef = useRef(false)
@@ -69,6 +78,52 @@ export function TheLocation() {
 
     const itemCount = itemCarroselLocationData.length
     const [clientItemWidth, setClientItemWidth] = useState(360)
+
+    // GSAP ScrollTrigger Animations
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Cabeçalho do local
+            gsap.from(headerRef.current, {
+                y: 40,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 60%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+
+            // Entrada do carrossel
+            gsap.from(carouselWrapperRef.current, {
+                y: 60,
+                opacity: 0,
+                duration: 1.4,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: carouselWrapperRef.current,
+                    start: "top 75%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+
+            // Entrada do botão
+            gsap.from(buttonRef.current, {
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: buttonRef.current,
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+        }, sectionRef)
+
+        return () => ctx.revert()
+    }, [])
 
     useEffect(() => {
         const updateWidth = () => {
@@ -84,10 +139,6 @@ export function TheLocation() {
             window.removeEventListener('resize', updateWidth)
         }
     }, [])
-
-    const getItemWidth = useCallback(() => clientItemWidth, [clientItemWidth])
-
-    const getItemStep = useCallback(() => clientItemWidth + GAP, [clientItemWidth])
 
     const getCycle = useCallback(() => (clientItemWidth + GAP) * itemCount, [clientItemWidth, itemCount])
 
@@ -229,12 +280,12 @@ export function TheLocation() {
     }
 
     return (
-        <section id="local" className="relative flex w-screen flex-col items-center justify-center bg-[#F8F6F2] py-[96px] md:py-[200px] overflow-hidden px-6">
+        <section id="local" ref={sectionRef} className="relative flex w-screen flex-col items-center justify-center bg-[#F8F6F2] py-[96px] md:py-[200px] overflow-hidden px-6">
             {/* Light shade at the top for contrast */}
             <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-t from-[#F8F6F2] to-[#E8E1D8] pointer-events-none z-10" />
 
             <div className="flex flex-col w-full justify-center items-center gap-[96px]">
-                <div className="flex flex-col md:flex-row justify-between items-center md:items-end w-full max-w-[384px] md:max-w-[1088px] px-6 md:px-0 gap-4 md:gap-0 z-10">
+                <div ref={headerRef} className="flex flex-col md:flex-row justify-between items-center md:items-end w-full max-w-[384px] md:max-w-[1088px] px-6 md:px-0 gap-4 md:gap-0 z-10">
                     <div className="flex flex-col gap-4 text-center md:text-left">
                         <div className="flex items-center gap-2 justify-center md:justify-start">
                             <IconBeach className="size-5 text-secondary" />
@@ -252,7 +303,7 @@ export function TheLocation() {
                 </div>
 
                 {/* Infinite Carousel — CSS translate based */}
-                <div className="w-screen relative select-none overflow-hidden z-10">
+                <div ref={carouselWrapperRef} className="w-screen relative select-none overflow-hidden z-10">
                     <div className="absolute top-0 -left-16 md:left-0 w-48 h-full bg-linear-to-r from-[#F8F6F2] to-transparent pointer-events-none z-20" />
                     <div className="absolute top-0 -right-16 md:right-0 w-48 h-full bg-linear-to-l from-[#F8F6F2] to-transparent pointer-events-none z-20" />
 
@@ -287,7 +338,7 @@ export function TheLocation() {
                     </div>
                 </div>
 
-                <div className="z-10">
+                <div ref={buttonRef} className="z-10">
                     <ButtonPrimary>
                         Garanta sua vaga
                     </ButtonPrimary>

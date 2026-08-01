@@ -28,6 +28,7 @@
     "@tanstack/router-plugin": "^1.132.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.0",
     "iconoir-react": "^7.11.1",
     "lucide-react": "^0.545.0",
     "nitro": "npm:nitro-nightly@latest",

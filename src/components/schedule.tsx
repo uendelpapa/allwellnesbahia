@@ -1,8 +1,11 @@
 import { IconBarbell, IconBattery4, IconBeach, IconKarate, IconPlant2, IconSunset2, IconWind, IconYoga } from "@tabler/icons-react"
 import type { ReactNode } from "react"
+import { useEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import vectorSymbols from "#/assets/vector-symbols.png"
 
-
+gsap.registerPlugin(ScrollTrigger)
 
 interface ScheduleItem {
     time: string
@@ -109,8 +112,47 @@ function ScheduleCard({ time, icon, title, duration, status, isPause }: Schedule
 }
 
 export function Schedule() {
+    const sectionRef = useRef<HTMLDivElement>(null)
+    const headerRef = useRef<HTMLDivElement>(null)
+    const listRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Animação do título e descrição da programação
+            gsap.from(headerRef.current, {
+                y: 40,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 60%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+
+            // Animação dos itens da programação em cascata (stagger)
+            if (listRef.current) {
+                gsap.from(listRef.current.children, {
+                    y: 40,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.12, // Anima cada item da programação sequencialmente
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: listRef.current,
+                        start: "top 75%",
+                        toggleActions: "play none none reverse"
+                    }
+                })
+            }
+        }, sectionRef)
+
+        return () => ctx.revert()
+    }, [])
+
     return (
-        <section id="programacao" className="relative flex flex-col w-full items-center justify-center bg-transparent">
+        <section id="programacao" ref={sectionRef} className="relative flex flex-col w-full items-center justify-center bg-transparent">
             {/* Top gradient curtain for parallax fade effect */}
             <div className="w-full h-[300px] md:h-[500px] bg-linear-to-b from-transparent to-[#E8E1D8] pointer-events-none" />
 
@@ -127,7 +169,7 @@ export function Schedule() {
                     className="absolute right-0 top-1/2 -translate-y-1/2 h-full max-h-[1300px] object-contain pointer-events-none select-none scale-x-[-1]"
                 />
 
-                <div className="flex flex-col max-w-[583px] w-full justify-center items-center text-center gap-3 relative z-10">
+                <div ref={headerRef} className="flex flex-col max-w-[583px] w-full justify-center items-center text-center gap-3 relative z-10">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <IconPlant2 strokeWidth={1.5} className="size-[56px] p-4 text-[#8C9B8F] bg-linear-to-b from-[#8C9B8F]/16 to-[#8C9B8F]/0 rounded-full" />
                         <h1 className="w-full text-secondary text-[48px] md:text-[64px] leading-[56px] md:leading-[70px] tracking-[-2.16px]">
@@ -140,7 +182,7 @@ export function Schedule() {
                     </p>
                 </div>
 
-                <div className="flex flex-col w-full items-center justify-center gap-4 md:gap-0">
+                <div ref={listRef} className="flex flex-col w-full items-center justify-center gap-4 md:gap-0">
                     {scheduleData.map((item, index) => (
                         <ScheduleCard key={index} {...item} />
                     ))}

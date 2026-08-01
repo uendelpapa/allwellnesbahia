@@ -1,8 +1,13 @@
 import { IconBeach, IconHeart, IconPlant2, IconSun } from "@tabler/icons-react"
 import type { ReactNode } from "react"
+import { useEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ButtonPrimary } from "./ui/button-primary"
 import videoPillars1 from '#/assets/video-pillars-1.webm'
 import videoPillars2 from '#/assets/video-pillars-2.webm'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface PillarsItem {
     icon: ReactNode
@@ -32,10 +37,46 @@ function PillarsIcon({ icon }: PillarsItem) {
 }
 
 export function Pillars() {
+    const sectionRef = useRef<HTMLDivElement>(null)
+    const leftContentRef = useRef<HTMLDivElement>(null)
+    const rightContentRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Animação do conteúdo da esquerda (vindo da esquerda)
+            gsap.from(leftContentRef.current, {
+                x: -420,
+                opacity: 0,
+                duration: 2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 50%", // ativa quando o topo da seção atinge 80% da altura da tela
+                    toggleActions: "play none none reverse", // anima ao entrar, reverte ao rolar de volta para cima
+                },
+            })
+
+            // Animação do conteúdo da direita (vindo da direita)
+            gsap.from(rightContentRef.current, {
+                x: 420,
+                opacity: 0,
+                duration: 2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 50%",
+                    toggleActions: "play none none reverse",
+                },
+            })
+        }, sectionRef)
+
+        return () => ctx.revert() // Limpa as animações ao desmontar o componente no React
+    }, [])
+
     return (
-        <section id="sobre" className="flex w-full items-center justify-center bg-[#F8F6F2] py-16 md:py-[200px]">
+        <section id="sobre" ref={sectionRef} className="flex w-full items-center justify-center bg-[#F8F6F2] py-16 md:py-[200px] overflow-hidden">
             <div className="flex flex-col md:flex-row items-center justify-center gap-[64px] md:gap-[88px]">
-                <div className="flex flex-col max-w-[500px] w-full px-6 gap-[48px] md:gap-[80px]">
+                <div ref={leftContentRef} className="flex flex-col max-w-[500px] w-full px-6 gap-[48px] md:gap-[80px]">
                     <div>
                         <h1 className="max-w-[395px] w-full text-center md:text-start text-secondary text-[48px] md:text-[64px] leading-[56px] md:leading-[70px] tracking-tighter">
                             Um convite para <br />
@@ -65,7 +106,7 @@ export function Pillars() {
                         </div>
                     </div>
                 </div>
-                <div className="flex gap-[40px]">
+                <div ref={rightContentRef} className="flex gap-[40px]">
                     <div className="w-full max-w-[360px] h-full max-h-[540px] rounded-[32px] overflow-hidden shadow-2xl bg-zinc-100">
                         <video
                             src={videoPillars1}
